@@ -7,52 +7,51 @@ import Modal from "./components/Modal";
 import { Note } from "./interfaces";
 
 const App = () => {
+  const currentNotes = JSON.parse(localStorage.getItem("notes") || "[]");
 
-  const currentNotes = JSON.parse(localStorage.getItem('notes') || '[]')
+  const [notes, setNotes] = useState<Note[]>(currentNotes);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
 
-  const [notes, setNotes] = useState<Note[]>(currentNotes)
-  const [modalOpen, setModalOpen] = useState<boolean>(false)
+  const [changedNote, setChangedNote] = useState<Note | null>(null);
 
-  const [changedNote, setChangedNote] = useState<Note | null>(null)
+  const [changeText, setChangeText] = useState<boolean>(false);
 
-  const [changeText, setChangeText] = useState<boolean>(false)
-
-  const [searchText, setSearchText] = useState<string>('')
-
+  const [searchText, setSearchText] = useState<string>("");
 
   const open = (): void => {
-    setChangedNote(null)
-    setModalOpen(true)
-    setChangeText(false)
-  }
+    setChangedNote(null);
+    setModalOpen(true);
+    setChangeText(false);
+  };
 
-  const close = (): void => setModalOpen(false)
+  const close = (): void => setModalOpen(false);
 
   const addNotes = (note: Note) => {
-
     if (!changedNote) {
-      setNotes([...notes, note])
+      setNotes([...notes, note]);
     } else {
-      setNotes(notes.map(e => e.id === note.id ? note : e))
+      setNotes(notes.map((e) => (e.id === note.id ? note : e)));
     }
+  };
 
-  }
-
-  const delNote = (id: string) => setNotes(notes.filter(note => note.id != id))
+  const delNote = (id: string) =>
+    setNotes(notes.filter((note) => note.id != id));
 
   const changeNote = (note: Note) => {
-    setModalOpen(true)
-    setChangedNote(note)
-    setChangeText(true)
-  }
+    setModalOpen(true);
+    setChangedNote(note);
+    setChangeText(true);
+  };
 
-  const searchedNotes = notes.filter(note =>
-    note.title?.toLowerCase().includes(searchText.toLowerCase()) || note.text?.toLowerCase().includes(searchText.toLowerCase()))
-
+  const searchedNotes = notes.filter(
+    (note) =>
+      note.title?.toLowerCase().includes(searchText.toLowerCase()) ||
+      note.text?.toLowerCase().includes(searchText.toLowerCase()),
+  );
 
   useEffect(() => {
-    localStorage.setItem('notes', JSON.stringify(notes))
-  }, [notes])
+    localStorage.setItem("notes", JSON.stringify(notes));
+  }, [notes]);
 
   return (
     <>
@@ -60,15 +59,22 @@ const App = () => {
 
       <Notes notes={searchedNotes} delNote={delNote} changeNote={changeNote} />
 
-      {modalOpen && <Modal addNotes={addNotes} close={close} changedNote={changedNote} changeText={changeText} />}
+      {modalOpen && (
+        <Modal
+          addNotes={addNotes}
+          close={close}
+          changedNote={changedNote}
+          changeText={changeText}
+        />
+      )}
 
-
-      {!modalOpen && <button className="btn" onClick={open}><img src={edit} alt="" /></button>}
-
+      {!modalOpen && (
+        <button className="btn" onClick={open}>
+          <img src={edit} alt="" />
+        </button>
+      )}
     </>
   );
-
-
 };
 
 export default App;

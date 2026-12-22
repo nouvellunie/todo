@@ -5,22 +5,22 @@ import resetIcon from "../assets/img/reset.svg";
 import { useTranslation } from "react-i18next";
 
 interface INavbar {
-  searchText: string
-  SearchText: Dispatch<SetStateAction<string>>
+  searchText: string;
+  setSearchText: Dispatch<SetStateAction<string>>;
 }
 
 const Navbar = ({ searchText, setSearchText }: INavbar) => {
   const [show, setShow] = useState(true);
 
-  const { i18n, t } = useTranslation()
+  const { i18n, t } = useTranslation();
 
   const changeLang = () => {
-    const newLang = i18n.language === 'ru' ? 'en' : 'ru'
-    i18n.changeLanguage(newLang)
-    localStorage.setItem('lang', newLang)
-  }
+    const newLang = i18n.language === "ru" ? "en" : "ru";
+    i18n.changeLanguage(newLang);
+    localStorage.setItem("lang", newLang);
+  };
 
-  const clearText = () => setSearchText('')
+  const clearText = () => setSearchText("");
 
   return (
     <header className="header">
@@ -28,9 +28,11 @@ const Navbar = ({ searchText, setSearchText }: INavbar) => {
       <div className="header__nav">
         {!!show ? (
           <>
-            <button className="header__nav-lang" onClick={changeLang}>{i18n.language}</button>
+            <button className="header__nav-lang" onClick={changeLang}>
+              {i18n.language}
+            </button>
 
-            <h1 className="header__nav-title">{t('Notes')}</h1>
+            <h1 className="header__nav-title">{t("Notes")}</h1>
 
             <button
               className="header__nav-search"
@@ -52,7 +54,7 @@ const Navbar = ({ searchText, setSearchText }: INavbar) => {
               value={searchText}
               autoFocus
             />
-            <button className="header__nav-reset" onClick={setSearchText('')}>
+            <button className="header__nav-reset" onClick={clearText}>
               <img src={resetIcon} alt="" />
             </button>
           </>
