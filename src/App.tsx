@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import DeleteModal from "./components/DeleteModal";
 import Navbar from "./components/Navbar";
 import Notes from "./components/Notes";
 
@@ -18,6 +19,9 @@ const App = () => {
 
   const [searchText, setSearchText] = useState<string>("");
 
+    const [deleteId, setDeleteId] = useState<string | null>(null);
+  const deletingNote = notes.find((note) => note.id === deleteId);
+
   const open = (): void => {
     setChangedNote(null);
     setModalOpen(true);
@@ -36,6 +40,11 @@ const App = () => {
 
   const delNote = (id: string) =>
     setNotes(notes.filter((note) => note.id != id));
+
+    const confirmDelete = () => {
+    if (deleteId) delNote(deleteId);
+    setDeleteId(null);
+  };
 
   const changeNote = (note: Note) => {
     setModalOpen(true);
@@ -57,15 +66,20 @@ const App = () => {
     <>
       <Navbar searchText={searchText} setSearchText={setSearchText} />
 
-      <Notes notes={searchedNotes} delNote={delNote} changeNote={changeNote} />
+      delNote={setDeleteId}
 
-      {modalOpen && (
-        <Modal
-          addNotes={addNotes}
-          close={close}
-          changedNote={changedNote}
-          changeText={changeText}
+            {deletingNote && (
+        <DeleteModal
+          note={deletingNote}
+          confirm={confirmDelete}
+          close={() => setDeleteId(null)}
         />
+      )}
+
+      {!modalOpen && !deletingNote && (
+        <button className="btn" onClick={open}>
+          <img src={edit} alt="" />
+        </button>
       )}
 
       {!modalOpen && (

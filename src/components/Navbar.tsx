@@ -29,7 +29,7 @@ const Navbar = ({ searchText, setSearchText }: INavbar) => {
         {!!show ? (
           <>
             <button className="header__nav-lang" onClick={changeLang}>
-              {i18n.language}
+              {i18n.language === "ru" ? "EN" : "RU"}
             </button>
 
             <h1 className="header__nav-title">{t("Notes")}</h1>
@@ -48,7 +48,7 @@ const Navbar = ({ searchText, setSearchText }: INavbar) => {
             </button>
             <input
               type="text"
-              placeholder="Поиск..."
+              placeholder={t("search")}
               className="header__nav-input"
               onChange={(e) => setSearchText(e.target.value)}
               value={searchText}

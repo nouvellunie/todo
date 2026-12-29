@@ -12,7 +12,7 @@ i18n
             en: { translation: eng },
             ru: { translation: ru },
         },
-        lng: saveLang,
+        lng: saveLang || 'ru',
         fallbackLng: 'ru'
     })
 

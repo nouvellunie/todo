@@ -1,6 +1,7 @@
 import listIcon from "../assets/img/list.svg";
 import gridIcon from "../assets/img/grid.svg";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import NotesItem from "./NotesItem";
 import { Note } from "@/interfaces";
@@ -13,11 +14,13 @@ interface NotesProps {
 
 const Notes = ({ notes, delNote, changeNote }: NotesProps) => {
   const [isList, setIsList] = useState(true);
+    const { t } = useTranslation();
 
   const viewIcon = isList ? listIcon : gridIcon;
-  const spanText = isList ? "Список" : "Таблица";
+  
   const notesListClass = clsx("notes__list", { active: !isList });
-  const allNotesText = notes.length ? "Все заметки" : "Нет заметок";
+    const spanText = isList ? t("List") : t("grid");
+  const allNotesText = notes.length ? t("allNotes") : t("noNotes");
 
   return (
     <main className="main">

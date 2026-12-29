@@ -20,7 +20,7 @@ const Modal = ({ addNotes, close, changedNote, changeText }: ModalProps) => {
   const hasText = clsx({ hasText: text.trim() });
 
   const changeTitle = changeText ? t("editNotes") : t("addNotes");
-  const changeBtn = changeText ? "Изменить" : "Добавить";
+    const changeBtn = changeText ? t("save") : t("add");
 
   const createNote = () => {
     if (title.length > 2 && text.length > 2) {

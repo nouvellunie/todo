@@ -12,6 +12,9 @@
     "grid": "Grid",
     "allNotes": "All Notes",
     "noNotes": "No notes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "title": "Title",
+"content": "Content",
+"confirmDelete": "Are you sure you want to delete?"
   }
   
